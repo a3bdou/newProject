@@ -65,7 +65,7 @@ def withdrawal(passkey: str):
         print(f"{response.text} {passkey}")
         return json.loads(response.text)["message"]
     except Exception as e:
-        return withdrawal(passkey)
+        return "auth.errors.paymentPasswordLocked"
 
 def isNotExistKey(key, keys: set):
     if keys is None or key not in keys: return True
