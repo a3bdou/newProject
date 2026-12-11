@@ -92,7 +92,6 @@ def run(key, keys, req: list):
 
 keys = set()
 req = [0, time.time()] #[limit, startTime]
-lock = False
 
 if len(sys.argv) == 2:
     try:
@@ -100,7 +99,7 @@ if len(sys.argv) == 2:
         i = 0
         while(i < len(keysfile)):
             if checkTime(req[1], req[0]):
-                if not lock: i += 1
                 lock = run(keysfile[i], keys, req)
+                if not lock: i += 1
     except Exception as e:
         print(e)
