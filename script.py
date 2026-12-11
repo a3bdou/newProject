@@ -87,7 +87,7 @@ def run(key, keys, req: list):
             telegram(f"{msg} {key}")
             return False
 
-keys = {}
+keys = set()
 req = [0, time.time()] #[limit, startTime]
 lock = False
 
