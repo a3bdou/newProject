@@ -61,13 +61,11 @@ def withdrawal(passkey: str):
         return "auth.errors.paymentPasswordLocked"
 
 def isNotExistKey(key, keys: set):
-    if keys is None or key not in keys: return True
+    if key not in keys: return True
     return False
 
 def addKey(key, keys: set):
-
-    if keys is None: keys = {key}
-    else: keys.add(key)
+    keys.add(key)
 
 def run(key, keys):
     if isNotExistKey(key, keys):
