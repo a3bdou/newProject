@@ -33,8 +33,6 @@ def getKeysFile(filename):
 def checkTime(startTime, limit):
     nowTime = time.time()
     total = nowTime - startTime
-    print("\r" + " " * 20, end='\r', flush=True)
-    print(f"limit: {int(limit - total)} second", end='\r', flush=True)
     if total >= limit: return True
     return False
 
