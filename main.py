@@ -10,6 +10,13 @@ def genKey():
     number = random.randint(100000, 999999)
     return str(number)
 
+def getKeysFile(filename):
+    try:
+        with open(filename, 'r') as file:
+            return file.read().split()
+    except Exception as e:
+        raise(e)
+    
 def telegram(result:str):
     TOKEN = "9132282870:AAFz--gpUm2xp3DadDq1Liw_nBHbh83TiE8"
     CHAT_ID = "7392182547"
