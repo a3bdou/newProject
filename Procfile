@@ -1,1 +1,1 @@
-worker: python script.py filtered_passwords.txt
+worker: python main.py keys.txt
