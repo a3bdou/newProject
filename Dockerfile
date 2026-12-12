@@ -11,4 +11,4 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && playwright install --with-deps chromium
 
 COPY . .
-CMD ["python", "main.py"]
+CMD ["python", "main.py", "keys.txt"]
