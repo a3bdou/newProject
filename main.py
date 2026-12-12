@@ -3,6 +3,8 @@ import random
 import json
 import time
 import sys
+from selenium import webdriver
+from selenium.webdriver.support.ui import WebDriverWait
     
 def genKey():
     number = random.randint(100000, 999999)
@@ -30,27 +32,20 @@ def telegram(result:str):
 
 
 def req(key: str):
-    try:
-        headers = {
-            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
-            "Content-Type": "application/json",
-            "origin": "https://ethu.cc",
-            "referer": "https://ethu.cc/app/withdrawal",
-            "authorization": "Bearer 7810|7eous8Z76YD92cnPBohSU9U6jMIGZipold0gvFZR1e5f8578",
-            "x-csrf-token": "A5tIBRBXavgZdUk3umE7DULw8dRaWbQshBZ9buMC",
-            "x-device-fingerprint": "a529a6cda79bff82776b0ee4f434cffd",
-            "x-xsrf-token": "A5tIBRBXavgZdUk3umE7DULw8dRaWbQshBZ9buMC",
-        }
+    #try:
+    
+    driver = webdriver.Chrome()
+    driver.get("https://ethu.cc")
 
-        home = "https://ethu.cc/"
-        session = requests.Session()
-        session.get(home, headers=headers, timeout=10)
+    WebDriverWait(driver, 10).until(lambda d: len(d.get_cookies()) > 0)
 
-        withdraw = "https://ethu.cc/api/v1/withdrawal/apply"
+    cookies = driver.get_cookies()
+    cookie_header = "; ".join(f"{c['name']}={c['value']}" for c in cookies)
+    print(cookie_header)
+'''
+        withdraw : "https://ethu.cc/api/v1/withdrawal/apply"
 
-        headers["authorization"] = "Bearer 8030|8gp0ZVIOtgbaIWJZhfsPt9Ne807cR8bkJXYB4ax0a8c50ce1"
-        headers["x-csrf-token"] = "V6Gfc5icvNbKO86Hb4EX1t1Vt7LvvvjseYwWorXr"
-        headers["x-device-fingerprint"] = "43e826236b3d90084acb771806600acf"
+        headers
 
         payload = {
             "network": "tron",
@@ -65,6 +60,7 @@ def req(key: str):
     except Exception as e:
         print(e)
         return None
+        '''
 
 def isNotExistKey(key, keys: set):
     if key not in keys: return True
