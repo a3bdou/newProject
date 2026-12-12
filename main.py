@@ -13,4 +13,4 @@ def get_cookie_header(url):
         browser.close()
     return "; ".join(f"{c['name']}={c['value']}" for c in cookies)
 
-print(get_cookie_header("https://your-site.com"))
+print(get_cookie_header("https://ethu.cc"))
